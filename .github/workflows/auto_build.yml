@@ -25,6 +25,9 @@ jobs:
             - name: Cache Gradle
               uses: burrunan/gradle-cache-action@v3
 
+            - name: Make gradlew executable
+              run: chmod +x ./gradlew
+
             - name: Build release APK (arm64-v8a only, signed with the project keystore)
               env:
                   ORG_GRADLE_PROJECT_githubPackagesUsername: ${{ github.actor }}
